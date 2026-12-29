@@ -345,18 +345,7 @@ html:has(dialog[open]){overflow:hidden}
 .moon,.paper .sun{display:none}
 .paper .moon{display:block}
 .portrait .orbits{transform:translate(var(--mx,0px),var(--my,0px));transition:transform .5s ease-out}
-.satellites{position:absolute;z-index:2;inset:0 -2% 0 auto;width:49%;pointer-events:none}
-.node{display:flex;gap:9px;align-items:center;position:absolute;pointer-events:auto;line-height:1.1;white-space:nowrap;font-size:12px;font-weight:550;letter-spacing:.01em;padding:10px 14px;color:#e3efea;background:linear-gradient(108deg,#153133ea,#0b2025ba);border:1px solid #a0cbbd45;box-shadow:0 10px 26px #0002,inset 0 1px #ffffff0a;backdrop-filter:blur(13px);border-radius:100px;transition:scale .28s ease,border-color .28s}
-.node svg{color:#d2f889;width:17px;height:17px}
-.node:hover,.node:focus-visible{scale:1.065;border-color:var(--accent)}
-.node:nth-child(1){left:0;top:28%}
-.node:nth-child(2){right:0;top:43%}
-.node:nth-child(3){left:5%;bottom:14%}
-@media(min-width:1450px){.node{font-size:13px;padding:12px 17px}}
-@media(max-width:1100px){.node{font-size:11px;padding:9px 11px;gap:6px}.node:nth-child(2){right:-3%}.node:nth-child(1){left:-1%}}
-@media(max-width:940px){.node{padding:10px}.node span{position:absolute;clip-path:inset(100%)}.node:nth-child(2){right:1%}.node:nth-child(1){left:5%}.node:nth-child(3){left:9%}}
 @media(max-width:735px){
- .satellites{display:none}
  .utilities{gap:4px;margin-left:auto}
  #theme{width:38px}
  .navcta{margin-left:0}
@@ -404,8 +393,6 @@ html:has(dialog[open]){overflow:hidden}
 .paper .portrait:before{display:none}
 .paper .portrait img{clip-path:ellipse(48% 47% at 50% 51%);mask-image:none;height:93%;bottom:4%}
 .paper .orbits{stroke:#215d46bb}
-.paper .node{background:#f6faf2ed;border-color:#93bba285;color:#13423a}
-.paper .node .icon{color:var(--accent)}
 .paper .primary,.paper .filters [aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .paper .primary:hover{background:var(--accent)}
 .paper .outline:hover,.paper #theme:hover{background:#d5e7d5}
@@ -424,7 +411,7 @@ html:has(dialog[open]){overflow:hidden}
  .record:not([hidden]){animation:recordIn .22s ease-out}
  @keyframes recordIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
 }
-@media(forced-colors:active){.btn,.node,.filters button{border:1px solid ButtonText}.filters [aria-pressed=true],#choices [aria-pressed=true]{outline:2px solid Highlight}}
+@media(forced-colors:active){.btn,.filters button{border:1px solid ButtonText}.filters [aria-pressed=true],#choices [aria-pressed=true]{outline:2px solid Highlight}}
 /* Name and orbital illustration */
 .hero:before,.journey:before{content:"";inset:0;position:absolute;pointer-events:none;background:radial-gradient(currentColor .75px,transparent 1px) 0 0/18px 18px;color:var(--muted);opacity:.26;mask-image:radial-gradient(ellipse 40% 65% at 76% 42%,#000 28%,transparent)}
 .portrait:before{background:radial-gradient(ellipse closest-side,#547b61a3,#214b48a8 59%,transparent)}
@@ -502,9 +489,6 @@ html.paused header:after{display:none}
  .identity{animation:none}
  .identity>*{animation:arrive .55s cubic-bezier(.22,.65,.23,1) backwards}
  .portrait img{animation:appear .76s ease-out}
- .node{animation:arrive .52s .2s backwards,glide 6.5s .85s ease-in-out infinite}
- .node:nth-child(2){animation-delay:.32s,-2s}
- .node:nth-child(3){animation-delay:.44s,-3.5s}
  .track i:before{animation:dot 3.8s linear infinite}
  .track i:nth-of-type(2):before{animation-delay:1.9s}
  .track span,.journey-link svg,.primary{transition:translate .25s ease,background .25s,box-shadow .25s}
@@ -615,6 +599,93 @@ html.paused{scroll-behavior:auto}
 }
 @media(forced-colors:active){.product-links button:focus-visible::after{outline-color:Highlight}}
 
+/* Featured apps around the portrait */
+.spotlight{position:absolute;inset:0 auto 0 76.55%;width:47%;transform:translateX(-50%);z-index:2;pointer-events:none;--lift:clamp(28px,2.8vw,52px)}
+.spotlight button{pointer-events:auto}
+.app-update{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.app-orbit{position:absolute;inset:0 0 1%}
+.app-orbit button{position:absolute;left:var(--x);top:var(--y);width:clamp(50px,4.85vw,70px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--panel);border:1px solid #ffffff5c;padding:4px;box-shadow:0 8px 20px #020f1430;transition:box-shadow .25s,border-color .25s}
+.app-orbit button:nth-child(1){--x:4%;--y:54%;--phase:-3s}
+.app-orbit button:nth-child(2){--x:6%;--y:35%;--phase:-1s}
+.app-orbit button:nth-child(3){--x:15%;--y:18%;--phase:-5s}
+.app-orbit button:nth-child(4){--x:32%;--y:9%;--phase:-2s}
+.app-orbit button:nth-child(5){--x:74%;--y:13%;--phase:-4s}
+.app-orbit button:nth-child(6){--x:91%;--y:30%;--phase:-1.4s}
+.app-orbit button:nth-child(7){--x:96%;--y:51%;--phase:-3.4s}
+.app-orbit img{border-radius:50%;width:100%;height:100%;display:block;transition:transform .25s}
+.app-orbit [aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 0 7px color-mix(in srgb,var(--accent) 15%,transparent),0 6px 28px #00191440}
+.app-orbit button:is(:hover,:focus-visible) img{transform:scale(1.075)}
+.app-orbit button:hover{border-color:var(--accent)}
+.paper .app-orbit button{border-color:#44694670}
+.billboard{position:absolute;inset:auto 3% var(--lift);max-width:535px;margin:auto;container-type:inline-size;pointer-events:auto;color:#0a302b;box-shadow:0 17px 34px #00101638,0 2px 3px #09262024;border-radius:22px;--pad:5.7%;--gap:7px}
+.paper .billboard{box-shadow:0 14px 32px #0820171a,0 0 0 1px #194c3721}
+[data-banner]{display:block;position:relative;text-align:left;width:100%;height:clamp(144px,34cqw,181px);background:linear-gradient(100deg,#fff7,transparent 64%),var(--tint);overflow:hidden;border-radius:inherit;touch-action:pan-y pinch-zoom;isolation:isolate;user-select:none;-webkit-user-select:none}
+[data-banner] img{position:absolute;right:2%;top:50%;transform:translateY(-50%);height:100%;width:37%;object-fit:contain;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 97%,transparent)}
+.category,.explore,[data-banner] strong{position:absolute;left:var(--pad);display:flex;align-items:center}
+.category{top:14%;font-size:clamp(9px,2.18cqw,11.5px);line-height:1.2;letter-spacing:.09em;text-transform:uppercase;gap:1.6cqw;font-weight:720;color:#265049}
+.category span{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.category span:after{content:'';display:inline-block;vertical-align:middle;margin-left:1.6cqw;width:4cqw;height:1px;background:currentColor;opacity:.6}
+[data-banner] strong{font:750 clamp(22px,6.75cqw,36px)/1.04 var(--display);letter-spacing:-.043em;word-spacing:.04em;top:41%;transform:translateY(-50%);width:56%;text-wrap:balance}
+[data-banner=sentinel] strong{font-size:clamp(19px,5.1cqw,28px);width:55%;top:42%}
+[data-banner=trial-room] strong,[data-banner=retail-ai] strong{font-size:clamp(19px,6cqw,33px)}
+.billboard .turn,.explore{height:clamp(36px,8.4cqw,44px);bottom:11%}
+.explore{gap:6px;font-size:clamp(12px,3cqw,15px);line-height:1.2;font-weight:700}
+.explore svg.icon{width:1em;height:1em;stroke-width:2.3}
+.turn{position:absolute;border:1px solid #173b395e;border-radius:50%;display:grid;place-items:center;aspect-ratio:1;background:#ffffff23}
+.turn svg.icon{width:18px;height:18px}
+.turn.previous{right:calc(41% + clamp(36px,8.4cqw,44px) + var(--gap))}
+.turn.next{right:41%}
+.turn:is(:hover,:focus-visible){background:#12362f;color:white}
+.turn:focus-visible{outline-color:#0a302b;outline-offset:2px}
+[data-banner]:focus-visible{outline:3px solid var(--accent)}
+@media(min-width:736px) and (max-width:1100px){.spotlight{left:76.9%;width:46.5%}}
+@media(min-width:736px) and (max-width:900px){.spotlight{left:77.8%;width:46.8%}.billboard{inset-inline:0}.app-orbit button{width:45px}}
+@media(max-width:735px){
+ .hero .stage{--photo:clamp(265px,79vw,352px);padding-top:30px}
+ .hero .portrait{height:var(--photo);margin:0}
+ .spotlight{position:relative;inset:auto;transform:none;width:min(100%,440px);height:calc(var(--photo) + 84px);margin:calc(-1 * var(--photo)) 0 20px}
+ .app-orbit{inset:0 0 auto;height:var(--photo)}
+ .app-orbit button{width:clamp(40px,11.5vw,52px);padding:3px}
+ .app-orbit button:nth-child(1){--x:12%;--y:66%}
+ .app-orbit button:nth-child(2){--x:7%;--y:46%}
+ .app-orbit button:nth-child(3){--x:12%;--y:25%}
+ .app-orbit button:nth-child(4){--x:27%;--y:11%}
+ .app-orbit button:nth-child(5){--x:77%;--y:15%}
+ .app-orbit button:nth-child(6){--x:92%;--y:37%}
+ .app-orbit button:nth-child(7){--x:90%;--y:61%}
+ .billboard{inset:auto 0 0;border-radius:18px}
+ [data-banner]{height:clamp(128px,37cqw,155px)}
+}
+@container (max-width:395px){
+ .category{font-size:clamp(8.5px,2.65cqw,10.5px);letter-spacing:.06em}
+ .category span:after{width:2.5cqw}
+ [data-banner] strong{font-size:6.6cqw}
+ [data-banner=sentinel] strong{font-size:5.1cqw}
+ [data-banner=trial-room] strong,[data-banner=retail-ai] strong{font-size:5.85cqw}
+ .explore{font-size:clamp(11px,3.5cqw,13px);gap:3px}
+ .turn.next{right:39%}
+ .turn.previous{right:calc(39% + 42px)}
+}
+@container (max-width:310px){
+ .category{letter-spacing:.015em}
+ .explore svg{display:none}
+ [data-banner] img{width:35%}
+ .turn.next{right:38%}
+ .turn.previous{right:calc(38% + 40px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .app-orbit button{animation:glide 6s var(--phase) ease-in-out infinite}
+ .app-orbit button:is(:hover,:focus-visible){animation-play-state:paused}
+ [data-banner] strong,[data-banner] .category{animation:appTitle .38s ease-out both}
+ [data-banner] img{animation:appArt .45s cubic-bezier(.24,.83,.34,1) both}
+ [data-banner]::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:100%;background:#17443d78;transform-origin:left;animation:appTour 7s linear both}
+ .spotlight:is(:focus-within,.rest) [data-banner]::after,html:has(dialog[open]) [data-banner]::after{animation-play-state:paused}
+ @keyframes appTour{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes appTitle{from{opacity:.15;translate:-8px 0}}
+ @keyframes appArt{from{opacity:0;translate:14px 0}to{opacity:1;translate:0 0}}
+}
+@media(hover:hover){.spotlight:has(button:hover) [data-banner]::after{animation-play-state:paused}}
+@media(forced-colors:active){.spotlight button{border:1px solid ButtonText}.app-orbit [aria-pressed=true]{outline:3px solid Highlight}}
 </style>
 </head>
 <body>
@@ -661,10 +732,63 @@ html.paused{scroll-behavior:auto}
    </svg>
    <img src="assets/ahasan.webp" alt="Md Ahasan Islam in a navy suit" width="1122" height="1402" fetchpriority="high">
   </figure>
-  <div class="satellites" aria-label="Explore expertise">
-   <a href="#research" class="node"><svg aria-hidden="true" class="icon"><use href="#focus"/></svg><span>Lead research</span></a>
-   <a href="#assistants" class="node"><svg aria-hidden="true" class="icon"><use href="#chat"/></svg><span>AI assistants</span></a>
-   <a href="#automation" class="node"><svg aria-hidden="true" class="icon"><use href="#flow"/></svg><span>CRM automation</span></a>
+  <div class="spotlight" role="region" aria-roledescription="carousel" aria-label="Featured apps">
+   <div class="app-orbit" role="group" aria-label="Choose a featured app">
+    <button type="button" data-pick="techpack" aria-label="Show Teckpack Tool" aria-controls="banner-techpack" aria-pressed="true" title="Teckpack Tool"><img src="assets/techpack.webp" width="512" height="512" alt="" decoding="async"></button>
+    <button type="button" data-pick="sentinel" aria-label="Show Sentinel Operations OS" aria-controls="banner-sentinel" aria-pressed="false" title="Sentinel Operations OS"><img src="assets/sentinel.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="trial-room" aria-label="Show Virtual Trial Room" aria-controls="banner-trial-room" aria-pressed="false" title="Virtual Trial Room"><img src="assets/trial-room.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="retail-ai" aria-label="Show AI Sales Assistant" aria-controls="banner-retail-ai" aria-pressed="false" title="AI Sales Assistant"><img src="assets/retail-ai.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="outfit" aria-label="Show Outfit Builder" aria-controls="banner-outfit" aria-pressed="false" title="Outfit Builder"><img src="assets/outfit.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="tikabell" aria-label="Show Tikabell" aria-controls="banner-tikabell" aria-pressed="false" title="Tikabell"><img src="assets/tikabell.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="uthon" aria-label="Show Uthon" aria-controls="banner-uthon" aria-pressed="false" title="Uthon"><img src="assets/uthon.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
+   </div>
+   <div class="billboard">
+    <button type="button" data-banner="techpack" id="banner-techpack" style="--tint:#d5f1b8" aria-label="Explore Teckpack Tool" aria-haspopup="dialog">
+     <span class="category"><span>01 / 07</span>Garment design</span>
+     <strong>Teckpack Tool</strong>
+     <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+     <img src="assets/techpack.webp" width="512" height="512" alt="" decoding="async">
+    </button>
+    <button type="button" data-banner="sentinel" id="banner-sentinel" style="--tint:#a6e8d9" aria-label="Explore Sentinel Operations OS" aria-haspopup="dialog" hidden>
+     <span class="category"><span>02 / 07</span>Order &amp; packaging</span>
+     <strong>Sentinel Operations OS</strong>
+     <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+     <img src="assets/sentinel.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+    </button>
+    <button type="button" data-banner="trial-room" id="banner-trial-room" style="--tint:#e2d5fe" aria-label="Explore Virtual Trial Room" aria-haspopup="dialog" hidden>
+     <span class="category"><span>03 / 07</span>Virtual try-on</span>
+     <strong>Virtual Trial Room</strong>
+     <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+     <img src="assets/trial-room.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+    </button>
+    <button type="button" data-banner="retail-ai" id="banner-retail-ai" style="--tint:#fdd6ad" aria-label="Explore AI Sales Assistant" aria-haspopup="dialog" hidden>
+     <span class="category"><span>04 / 07</span>Fashion retail</span>
+     <strong>AI Sales Assistant</strong>
+     <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+     <img src="assets/retail-ai.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+    </button>
+    <button type="button" data-banner="outfit" id="banner-outfit" style="--tint:#baddfd" aria-label="Explore Outfit Builder" aria-haspopup="dialog" hidden>
+     <span class="category"><span>05 / 07</span>Personal styling</span>
+     <strong>Outfit Builder</strong>
+     <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+     <img src="assets/outfit.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+    </button>
+    <button type="button" data-banner="tikabell" id="banner-tikabell" style="--tint:#fdecb0" aria-label="Explore Tikabell" aria-haspopup="dialog" hidden>
+     <span class="category"><span>06 / 07</span>Child development</span>
+     <strong>Tikabell</strong>
+     <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+     <img src="assets/tikabell.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+    </button>
+    <button type="button" data-banner="uthon" id="banner-uthon" style="--tint:#ace8f4" aria-label="Explore Uthon" aria-haspopup="dialog" hidden>
+     <span class="category"><span>07 / 07</span>Building management</span>
+     <strong>Uthon</strong>
+     <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+     <img src="assets/uthon.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+    </button>
+    <button type="button" class="turn previous" aria-label="Previous app"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <button type="button" class="turn next" aria-label="Next app"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   </div>
+   <span class="app-update" role="status" aria-atomic="true"></span>
   </div>
   <div class="intro">
    <p>I design apps for garment teams, retailers and families. I also help B2B teams find prospects and automate CRM follow-up.</p>
@@ -923,7 +1047,7 @@ function showProject(key,b){
  const p=projects.find(item=>item[0]===key);
  if(!p)return;
  focusReturn=b;
- const isApp=!!b.closest('#apps');
+ const isApp=b.hasAttribute('data-banner')||!!b.closest('#apps');
  modal.dataset.service=isApp?p[1]:({assistant:'AI website sales assistant',staffing:'B2B lead generation',intelligence:'B2B lead generation',crm:'CRM automation'})[key]||'Other project';
  one('#caseCta').firstChild.nodeValue=isApp?'Discuss this app ':'Discuss a project ';
  one('#kind').textContent=({sales:'Sales',ai:'AI & SaaS',commerce:'Commerce'})[p[2]]||p[2];
@@ -999,8 +1123,61 @@ function routeService(){
 }
 routeService();
 window.addEventListener('hashchange',routeService);
-all('.node').forEach(a=>a.addEventListener('click',()=>{
- all('.services details').forEach(e=>e.open='#'+e.id===a.hash);
+// The progress line is the autoplay clock. Pausing motion also stops rotation.
+const showcase=one('.spotlight'), billboard=one('.billboard');
+const picks=all('[data-pick]'), banners=all('[data-banner]');
+let selected=0;
+function feature(index,manual=true){
+ const next=(index+banners.length)%banners.length;
+ if(next===selected)return;
+ const moveFocus=banners[selected]===document.activeElement;
+ banners[selected].hidden=true;
+ picks[selected].setAttribute('aria-pressed','false');
+ selected=next;
+ banners[selected].hidden=false;
+ picks[selected].setAttribute('aria-pressed','true');
+ if(moveFocus)banners[selected].focus({preventScroll:true});
+ if(manual)one('.app-update').textContent=banners[selected].querySelector('strong').textContent+', '+(selected+1)+' of '+banners.length;
+}
+picks.forEach((button,i)=>button.addEventListener('click',()=>feature(i)));
+one('.turn.previous').addEventListener('click',()=>feature(selected-1));
+one('.turn.next').addEventListener('click',()=>feature(selected+1));
+showcase.addEventListener('keydown',event=>{
+ if(event.altKey||event.metaKey||event.ctrlKey)return;
+ const keys={ArrowRight:selected+1,ArrowLeft:selected-1,Home:0,End:picks.length-1};
+ if(!Object.hasOwn(keys,event.key))return;
+ event.preventDefault();
+ feature(keys[event.key]);
+ if(event.target.hasAttribute('data-pick'))picks[selected].focus({preventScroll:true});
+});
+billboard.addEventListener('animationend',event=>{
+ if(event.animationName==='appTour'&&event.target===banners[selected]&&!paused&&!calm.matches)feature(selected+1,false);
+});
+let inView=true;
+function tourVisibility(){showcase.classList.toggle('rest',document.hidden||!inView)}
+document.addEventListener('visibilitychange',tourVisibility);
+tourVisibility();
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;tourVisibility()}).observe(billboard);
+}
+// Horizontal swipes change apps. A vertical gesture still scrolls the page.
+let swipe=null,swiped=false;
+billboard.addEventListener('pointerdown',e=>{
+ swiped=false;
+ swipe=e.isPrimary&&e.pointerType!=='mouse'&&e.target.closest('[data-banner]')?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+});
+billboard.addEventListener('pointercancel',()=>{swipe=null});
+billboard.addEventListener('pointerup',e=>{
+ if(!swipe||e.pointerId!==swipe.id)return;
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+ swipe=null;
+ if(Math.abs(dx)>36&&Math.abs(dx)>1.4*Math.abs(dy)){
+  swiped=true;
+  feature(selected+(dx<0?1:-1));
+ }
+});
+banners.forEach(b=>b.addEventListener('click',event=>{
+ if(!swiped||event.detail===0)showProject(b.dataset.banner,b);
 }));
 const hero=one('.stage');
 let raf=0;
