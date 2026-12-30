@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Sentinel Operations OS</title>
+  <rect width="100" height="100" rx="25" fill="#101e3c"/>
+  <path d="M18 63V36c0-10 6-16 16-16h32c10 0 16 6 16 16v27" stroke="#b6d4ff" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path fill="#f8ba62" d="m50 35 21 10v22L50 78 29 67V45z"/>
+  <path fill="#e08439" d="m50 55 21-10v22L50 78z"/>
+  <path fill="#ffdc95" d="m50 35 21 10-21 11-21-11z"/>
+  <path fill="none" stroke="#14274a" stroke-linejoin="round" stroke-width="3" d="m28 44 22 11 22-11M50 55v24M39 39l21 10v8"/>
+  <path d="M35 31h30" stroke="#53ecfb" stroke-linecap="round" stroke-width="4"/>
+  <path fill="#63b6ff" d="M13 75h15l11 6H16a3 3 0 0 1-3-3zm74 0H72l-11 6h23a3 3 0 0 0 3-3z"/>
+</svg>

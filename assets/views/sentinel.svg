@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>RFID packing check showing 23 of 25 garments before correction</title>
+<defs><linearGradient id="steel" x2="78%" y2="93%"><stop stop-color="#fbfeff"/><stop offset="1" stop-color="#9badc2"/></linearGradient>
+<linearGradient id="side" x2="100%" y2="100%"><stop stop-color="#98b1d3"/><stop offset="1" stop-color="#587296"/></linearGradient>
+<linearGradient id="beam" x2="100%" y2="100%"><stop stop-color="#3f86ff"/><stop offset="1" stop-color="#91ffff"/></linearGradient>
+<linearGradient id="belt" x2="0" y2="100%"><stop stop-color="#52657b"/><stop offset="1" stop-color="#c5d3db"/></linearGradient>
+
+<pattern id="lines" width="56" height="32" patternUnits="userSpaceOnUse"><path d="M0 0 56 32M0 32 56 0" fill="none" stroke="#a8bcd9" stroke-width=".65"/></pattern></defs>
+<rect x="0" y="0" width="640" height="320" rx="0" fill="#dce7f5"/>
+<rect x="0" y="0" width="640" height="320" rx="0" fill="url(#lines)" opacity=".56"/>
+
+<g transform="translate(-5 0)">
+ <path fill="#304971" opacity=".13" d="M26 282 209 161l180 7-158 130Z"/>
+ <path fill="url(#steel)" d="M97 229V103q0-22 18-31l64-31q10-5 23-5h138q22 0 22 23v133l-73 42z"/>
+ <path fill="url(#side)" d="m286 149 5-46q0-20-14-26l70-40q15 5 15 23v131l-73 43z"/>
+ <path fill="#f4f8fc" d="M95 231V102q0-28 28-28h142q28 0 28 28v130h-24V109q0-12-12-12H131q-12 0-12 12v122Z"/>
+ <path fill="#1b3564" d="M116 227V107q0-14 16-14h122q17 0 17 14v120Z"/>
+ <path fill="#102244" d="m130 172 46-33h95v79H130z"/>
+ <path fill="#35527e" d="M116 109q1-15 16-15h88l-50 25v43l-54 40z"/>
+ <path fill="#294267" d="M27 254 139 191h134v24l-67 65H27z"/>
+ <path fill="#879bb1" d="M27 253 151 175h120v40l-66 46H27z"/>
+ <path fill="#263d57" d="M27 257h179v22H27Z"/>
+ <path fill="#536d89" d="m206 257 64-45v16l-64 51z"/>
+<clipPath id="rail"><path d="M27 254 151 174h114v37l-64 46H27z"/></clipPath><g clip-path="url(#rail)"><path d="M42 251h171" stroke="#deebf9" stroke-width="6"/>
+<path d="M56 242h171" stroke="#deebf9" stroke-width="6"/>
+<path d="M70 233h171" stroke="#deebf9" stroke-width="6"/>
+<path d="M84 224h171" stroke="#deebf9" stroke-width="6"/>
+<path d="M98 215h171" stroke="#deebf9" stroke-width="6"/>
+<path d="M112 206h171" stroke="#deebf9" stroke-width="6"/>
+<path d="M126 197h171" stroke="#deebf9" stroke-width="6"/>
+<path d="M140 188h171" stroke="#deebf9" stroke-width="6"/>
+
+ </g>
+ <path fill="#a96736" d="m118 164 55-33h105v63l-54 36H118z"/>
+ <path fill="#efb779" d="M118 164h106v66H118z"/>
+ <path fill="#ffd49b" d="m118 164 55-33h105l-54 33z"/>
+ <path fill="#ffebca" d="m159 164 55-33h20l-55 33v20h-20z"/>
+ <rect x="131" y="190" width="47" height="27" rx="2" fill="#fff8eb"/>
+ <path stroke="#593e2d" stroke-width="2.2" d="M138 196v14m5-14v14m4-14v14m7-14v14m4-14v14m6-14v14m6-14v14"/>
+ <path d="M273 207V107q0-14-17-14h-2l6-14q33-5 33 25v127h-20Z" fill="#d7e5f2"/>
+ <path d="M126 112h135v41l-29 15H102Z" fill="#2e8bff" opacity=".15"/>
+ <path d="M133 108h121" stroke="#338dfd" stroke-width="13" opacity=".4"/>
+ <path d="M133 108h121" stroke="#94fbff" stroke-width="4.5"/>
+ <path d="M130 157h106l24-14" fill="none" stroke="#69f5fa" stroke-width="2.5"/>
+ <path d="m310 117 36-20v5l-36 20zm0 9 36-20v5l-36 20zm0 9 36-20v5l-36 20z" fill="#47648e"/>
+</g>
+<rect x="371" y="39" width="241" height="256" rx="14" fill="#101f51" opacity=".04"/>
+<rect x="371" y="34" width="241" height="256" rx="14" fill="#101f51" opacity=".07"/>
+<rect x="371" y="30" width="241" height="256" rx="14" fill="#101e3c"/>
+<circle cx="399" cy="61" r="5" fill="#54e6f1"/>
+<text x="414" y="67" fill="#9dc9fe" font-size="15" font-weight="700" text-anchor="start" letter-spacing="1.35">RFID SCAN</text>
+<text x="395" y="103" fill="#ffffff" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.5">Carton 01</text>
+<text x="395" y="163" fill="#fff" font-size="53" font-weight="700" text-anchor="start" letter-spacing="-2">23</text>
+<text x="459" y="161" fill="#acbfd9" font-size="28" font-weight="500" text-anchor="start" letter-spacing="0">/ 25</text>
+<rect x="395.0" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="402.75" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="410.5" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="418.25" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="426.0" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="433.75" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="441.5" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="449.25" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="457.0" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="464.75" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="472.5" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="480.25" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="488.0" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="495.75" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="503.5" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="511.25" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="519.0" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="526.75" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="534.5" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="542.25" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="550.0" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="557.75" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="565.5" y="181" width="5.5" height="17" rx="1.6" fill="#62d7e4"/>
+<rect x="573.25" y="181" width="5.5" height="17" rx="1.6" fill="#ffb468"/>
+<rect x="581.0" y="181" width="5.5" height="17" rx="1.6" fill="#ffb468"/>
+<rect x="393" y="218" width="196" height="43" rx="8" fill="#483836"/>
+<text x="491" y="246" fill="#ffd4a0" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0">Hold · 2 missing</text>
+
+</svg>

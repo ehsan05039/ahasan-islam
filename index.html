@@ -254,6 +254,8 @@ dialog::backdrop{backdrop-filter:blur(6px);background:#030a0dc2}
 .close svg{transform:rotate(45deg)}
 .close:hover{background:var(--line)}
 .modal .kicker{max-width:90%;font-size:11px}
+.modal .kicker:has(img)::before{display:none}
+.modal .kicker img{width:38px;height:38px;flex:none;border-radius:25%}
 .modal h2{font-size:clamp(32px,4vw,48px);margin:20px 0}
 .modal h3{font-size:20px;margin:26px 0 11px}
 .modal .actions{gap:22px}
@@ -529,25 +531,9 @@ html.paused{scroll-behavior:auto}
 #apps .collection{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:50px clamp(20px,2.3vw,36px);margin-top:39px}
 .product{grid-column:span 2;display:flex;flex-direction:column;position:relative;min-width:0;isolation:isolate}
 .product.wide{grid-column:span 3}
-.product-art{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;aspect-ratio:1.65;background:radial-gradient(ellipse at 68% 0%,var(--wash),transparent 92%),var(--tone);width:100%;display:grid;place-items:center}
-.wide .product-art{aspect-ratio:2.05}
-.product-art:before,.product-art:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.product-art:before{background-image:radial-gradient(#21454350 .8px,transparent 1px);background-size:15px 15px;mask-image:linear-gradient(115deg,#000,transparent 84%)}
-.product-art:after{margin:auto;width:57%;aspect-ratio:1;border-radius:50%;border:1px solid #fffc;box-shadow:0 0 0 20px #ffffff24,0 0 0 42px #ffffff18;transform:scaleY(.85) rotate(25deg)}
-#techpack{--wash:#e5f4d2;--tone:#accead}
-#techpack .product-art:before{background:linear-gradient(#517a671f 1px,transparent 1px),linear-gradient(90deg,#517a671f 1px,transparent 1px);background-size:19px 19px}
-#sentinel{--wash:#bdeade;--tone:#7db4ae}
-#trial-room{--wash:#ede2f1;--tone:#c6b4e0}
-#retail-ai{--wash:#fee4bf;--tone:#ebb193}
-#outfit{--wash:#deebf5;--tone:#a6c1d4}
-#tikabell{--wash:#fff2cd;--tone:#f0ce8e}
-#uthon{--wash:#c9ebf6;--tone:#9cc4da}
-.blueprint{position:absolute;width:100%;height:100%;inset:0;display:block;fill:none;stroke:#193937;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.blueprint .ink{fill:#163535}
-.blueprint .shadow-art{fill:#142f3430;stroke:none}
-.blueprint text{fill:#163535;stroke:none;font-family:DM,Arial,sans-serif;font-weight:700}
-.blueprint text.white{fill:#fffcf5}
-.blueprint text[fill]{fill:#f3d899}
+.product-art{position:relative;overflow:hidden;border-radius:18px;background:var(--panel);aspect-ratio:520/316}
+.wide .product-art{aspect-ratio:2}
+.product-art img{display:block;width:100%;height:100%;object-fit:cover}
 .product-copy{padding-top:21px;display:flex;flex-direction:column;flex:1}
 .product-copy>small{display:block;font-size:11px;color:var(--accent);font-weight:650;letter-spacing:.1em;text-transform:uppercase;line-height:1.48}
 .product h3{font-size:clamp(23px,2vw,30px);line-height:1.21;letter-spacing:-.048em;margin-block:8px 10px}
@@ -574,7 +560,8 @@ html.paused{scroll-behavior:auto}
 @media(max-width:980px){
  #apps .collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:37px 25px}
  #apps .product{grid-column:span 1}
- #apps .product-art{aspect-ratio:1.77}
+ #apps .product-art{aspect-ratio:1.76}
+ #apps .wide .product-art{aspect-ratio:1.88}
  #apps #uthon{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
  #apps #uthon .product-copy{padding-top:0}
  .product-links{gap:6px 16px}
@@ -592,7 +579,8 @@ html.paused{scroll-behavior:auto}
  #apps .collection{grid-template-columns:minmax(0,1fr);margin-top:26px;gap:33px}
  #apps #uthon{display:flex;gap:0;align-items:stretch}
  #apps #uthon .product-copy{padding-top:16px}
- #apps .product-art{aspect-ratio:2.02}
+ #apps .product-art{aspect-ratio:520/316}
+ #apps .wide .product-art{aspect-ratio:2}
  .product h3{font-size:25px;margin:6px 0}
  .product p{font-size:16px}
  .product-copy>small{font-size:11px}
@@ -600,16 +588,10 @@ html.paused{scroll-behavior:auto}
  .product-links button,.product-links a{min-height:40px}
 }
 @media(prefers-reduced-motion:no-preference){
- .blueprint{transition:scale .4s cubic-bezier(.2,.7,.25,1)}
- .product:is(:hover,:focus-within) .blueprint{scale:1.035}
- .product:is(:hover,:focus-within) .float-art{animation:liftDetail .48s ease-out both}
- .product:is(:hover,:focus-within) .shine-art{animation:liftDetail .5s .1s ease-out backwards}
- .product:is(:hover,:focus-within) .answer-art{animation:arrive .35s .16s ease-out backwards}
- .product:is(:hover,:focus-within) .scan-art{animation:scanPack 1.2s ease-in-out}
+ .product-art img{transition:transform .4s cubic-bezier(.2,.7,.25,1)}
+ .product:is(:hover,:focus-within) .product-art img{transform:scale(1.018)}
  .product-links .icon{transition:translate .2s}
  .product-links :is(button,a):hover .icon{translate:2px -2px}
- @keyframes liftDetail{0%{translate:0 0}60%{translate:0 -7px}100%{translate:0 -4px}}
- @keyframes scanPack{0%,100%{translate:0 0}33%{translate:0 -30px}70%{translate:0 43px}}
 }
 @media(forced-colors:active){.product-links button:focus-visible::after{outline-color:Highlight}}
 
@@ -618,7 +600,7 @@ html.paused{scroll-behavior:auto}
 .spotlight button{pointer-events:auto}
 .app-update{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .app-orbit{position:absolute;inset:0 0 1%}
-.app-orbit button{position:absolute;left:var(--x);top:var(--y);width:clamp(50px,4.85vw,70px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--panel);border:1px solid #ffffff5c;padding:4px;box-shadow:0 8px 20px #020f1430;transition:box-shadow .25s,border-color .25s}
+.app-orbit button{position:absolute;left:var(--x);top:var(--y);width:clamp(50px,4.65vw,66px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:26%;box-shadow:0 3px 5px #020f1430,0 10px 19px #0002;transition:box-shadow .22s}
 .app-orbit button:nth-child(1){--x:4%;--y:54%;--phase:-3s}
 .app-orbit button:nth-child(2){--x:6%;--y:35%;--phase:-1s}
 .app-orbit button:nth-child(3){--x:15%;--y:18%;--phase:-5s}
@@ -626,15 +608,15 @@ html.paused{scroll-behavior:auto}
 .app-orbit button:nth-child(5){--x:74%;--y:13%;--phase:-4s}
 .app-orbit button:nth-child(6){--x:91%;--y:30%;--phase:-1.4s}
 .app-orbit button:nth-child(7){--x:96%;--y:51%;--phase:-3.4s}
-.app-orbit img{border-radius:50%;width:100%;height:100%;display:block;transition:transform .25s}
-.app-orbit [aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 0 7px color-mix(in srgb,var(--accent) 15%,transparent),0 6px 28px #00191440}
-.app-orbit button:is(:hover,:focus-visible) img{transform:scale(1.075)}
-.app-orbit button:hover{border-color:var(--accent)}
-.paper .app-orbit button{border-color:#44694670}
+.app-orbit img{border-radius:25%;width:100%;height:100%;display:block}
+.app-orbit button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #fbfffe45;pointer-events:none}
+.app-orbit button:hover{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--muted),0 6px 18px #00191440}
+.app-orbit button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent),0 6px 18px #00191440}
+.app-orbit button:focus-visible{outline:2px dashed var(--fg);outline-offset:7px}
 .billboard{position:absolute;inset:auto 3% var(--lift);max-width:535px;margin:auto;container-type:inline-size;pointer-events:auto;color:#0a302b;box-shadow:0 17px 34px #00101638,0 2px 3px #09262024;border-radius:22px;--pad:5.7%;--gap:7px}
 .paper .billboard{box-shadow:0 14px 32px #0820171a,0 0 0 1px #194c3721}
-[data-banner]{display:block;position:relative;text-align:left;width:100%;height:clamp(144px,34cqw,181px);background:linear-gradient(100deg,#fff7,transparent 64%),var(--tint);overflow:hidden;border-radius:inherit;touch-action:pan-y pinch-zoom;isolation:isolate;user-select:none;-webkit-user-select:none}
-[data-banner] img{position:absolute;right:2%;top:50%;transform:translateY(-50%);height:100%;width:37%;object-fit:contain;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 97%,transparent)}
+[data-banner]{display:block;position:relative;text-align:left;width:100%;height:clamp(144px,34cqw,181px);background:linear-gradient(105deg,#fffc,#fff1 94%),var(--tint);overflow:hidden;border-radius:inherit;touch-action:pan-y pinch-zoom;isolation:isolate;user-select:none;-webkit-user-select:none}
+[data-banner] img{position:absolute;right:6%;top:50%;transform:translateY(-50%);height:72%;width:auto;max-width:30%;aspect-ratio:1;object-fit:contain;pointer-events:none;filter:drop-shadow(0 7px 9px #0a244125)}
 .category,.explore,[data-banner] strong{position:absolute;left:var(--pad);display:flex;align-items:center}
 .category{top:14%;font-size:clamp(9px,2.18cqw,11.5px);line-height:1.2;letter-spacing:.09em;text-transform:uppercase;gap:1.6cqw;font-weight:720;color:#265049}
 .category span{font-variant-numeric:tabular-nums;letter-spacing:.03em}
@@ -653,17 +635,18 @@ html.paused{scroll-behavior:auto}
 .turn:focus-visible{outline-color:#0a302b;outline-offset:2px}
 [data-banner]:focus-visible{outline:3px solid var(--accent)}
 @media(min-width:736px) and (max-width:1100px){.spotlight{left:76.9%;width:46.5%}}
-@media(min-width:736px) and (max-width:900px){.spotlight{left:77.8%;width:46.8%}.billboard{inset-inline:0}.app-orbit button{width:45px}}
+@media(min-width:736px) and (max-width:900px){.spotlight{left:77.8%;width:46.8%}.billboard{inset-inline:0}.app-orbit button{width:45px}
+ .app-orbit button:nth-child(3){--x:13%}}
 @media(max-width:735px){
  .hero .stage{--photo:clamp(265px,79vw,352px);padding-top:30px}
  .hero .portrait{height:var(--photo);margin:0}
  .spotlight{position:relative;inset:auto;transform:none;width:min(100%,440px);height:calc(var(--photo) + 84px);margin:calc(-1 * var(--photo)) 0 20px}
  .app-orbit{inset:0 0 auto;height:var(--photo)}
- .app-orbit button{width:clamp(40px,11.5vw,52px);padding:3px}
+ .app-orbit button{width:clamp(42px,11.6vw,51px)}
  .app-orbit button:nth-child(1){--x:12%;--y:66%}
  .app-orbit button:nth-child(2){--x:7%;--y:46%}
- .app-orbit button:nth-child(3){--x:12%;--y:25%}
- .app-orbit button:nth-child(4){--x:27%;--y:11%}
+ .app-orbit button:nth-child(3){--x:10%;--y:25%}
+ .app-orbit button:nth-child(4){--x:29%;--y:11%}
  .app-orbit button:nth-child(5){--x:77%;--y:15%}
  .app-orbit button:nth-child(6){--x:92%;--y:37%}
  .app-orbit button:nth-child(7){--x:90%;--y:61%}
@@ -683,7 +666,7 @@ html.paused{scroll-behavior:auto}
 @container (max-width:310px){
  .category{letter-spacing:.015em}
  .explore svg{display:none}
- [data-banner] img{width:35%}
+ [data-banner] img{max-width:28%;right:5.7%}
  .turn.next{right:38%}
  .turn.previous{right:calc(38% + 40px)}
 }
@@ -747,56 +730,56 @@ html.paused{scroll-behavior:auto}
   </figure>
   <div class="spotlight" role="region" aria-roledescription="carousel" aria-label="Featured apps">
    <div class="app-orbit" role="group" aria-label="Choose a featured app">
-    <button type="button" data-pick="techpack" aria-label="Show Teckpack Tool" aria-controls="banner-techpack" aria-pressed="true" title="Teckpack Tool"><img src="assets/techpack.webp" width="512" height="512" alt="" decoding="async"></button>
-    <button type="button" data-pick="sentinel" aria-label="Show Sentinel Operations OS" aria-controls="banner-sentinel" aria-pressed="false" title="Sentinel Operations OS"><img src="assets/sentinel.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
-    <button type="button" data-pick="trial-room" aria-label="Show Virtual Trial Room" aria-controls="banner-trial-room" aria-pressed="false" title="Virtual Trial Room"><img src="assets/trial-room.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
-    <button type="button" data-pick="retail-ai" aria-label="Show AI Sales Assistant" aria-controls="banner-retail-ai" aria-pressed="false" title="AI Sales Assistant"><img src="assets/retail-ai.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
-    <button type="button" data-pick="outfit" aria-label="Show Outfit Builder" aria-controls="banner-outfit" aria-pressed="false" title="Outfit Builder"><img src="assets/outfit.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
-    <button type="button" data-pick="tikabell" aria-label="Show Tikabell" aria-controls="banner-tikabell" aria-pressed="false" title="Tikabell"><img src="assets/tikabell.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
-    <button type="button" data-pick="uthon" aria-label="Show Uthon" aria-controls="banner-uthon" aria-pressed="false" title="Uthon"><img src="assets/uthon.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="techpack" aria-label="Show Teckpack Tool" aria-controls="banner-techpack" aria-pressed="true" title="Teckpack Tool"><img src="assets/icons/techpack.svg" width="100" height="100" alt="" decoding="async"></button>
+    <button type="button" data-pick="sentinel" aria-label="Show Sentinel Operations OS" aria-controls="banner-sentinel" aria-pressed="false" title="Sentinel Operations OS"><img src="assets/icons/sentinel.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="trial-room" aria-label="Show Virtual Trial Room" aria-controls="banner-trial-room" aria-pressed="false" title="Virtual Trial Room"><img src="assets/icons/trial-room.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="retail-ai" aria-label="Show AI Sales Assistant" aria-controls="banner-retail-ai" aria-pressed="false" title="AI Sales Assistant"><img src="assets/icons/retail-ai.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="outfit" aria-label="Show Outfit Builder" aria-controls="banner-outfit" aria-pressed="false" title="Outfit Builder"><img src="assets/icons/outfit.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="tikabell" aria-label="Show TikaBell" aria-controls="banner-tikabell" aria-pressed="false" title="TikaBell"><img src="assets/icons/tikabell.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low"></button>
+    <button type="button" data-pick="uthon" aria-label="Show Uthon" aria-controls="banner-uthon" aria-pressed="false" title="Uthon"><img src="assets/icons/uthon.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low"></button>
    </div>
    <div class="billboard">
-    <button type="button" data-banner="techpack" id="banner-techpack" style="--tint:#d5f1b8" aria-label="Explore Teckpack Tool" aria-haspopup="dialog">
+    <button type="button" data-banner="techpack" id="banner-techpack" style="--tint:#aec9f1" aria-label="Explore Teckpack Tool" aria-haspopup="dialog">
      <span class="category"><span>01 / 07</span>Garment design</span>
      <strong>Teckpack Tool</strong>
      <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-     <img src="assets/techpack.webp" width="512" height="512" alt="" decoding="async">
+     <img src="assets/icons/techpack.svg" width="100" height="100" alt="" decoding="async">
     </button>
-    <button type="button" data-banner="sentinel" id="banner-sentinel" style="--tint:#a6e8d9" aria-label="Explore Sentinel Operations OS" aria-haspopup="dialog" hidden>
+    <button type="button" data-banner="sentinel" id="banner-sentinel" style="--tint:#b3ccee" aria-label="Explore Sentinel Operations OS" aria-haspopup="dialog" hidden>
      <span class="category"><span>02 / 07</span>Order &amp; packaging</span>
      <strong>Sentinel Operations OS</strong>
      <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-     <img src="assets/sentinel.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+     <img src="assets/icons/sentinel.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low">
     </button>
-    <button type="button" data-banner="trial-room" id="banner-trial-room" style="--tint:#e2d5fe" aria-label="Explore Virtual Trial Room" aria-haspopup="dialog" hidden>
+    <button type="button" data-banner="trial-room" id="banner-trial-room" style="--tint:#dbc3ef" aria-label="Explore Virtual Trial Room" aria-haspopup="dialog" hidden>
      <span class="category"><span>03 / 07</span>Virtual try-on</span>
      <strong>Virtual Trial Room</strong>
      <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-     <img src="assets/trial-room.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+     <img src="assets/icons/trial-room.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low">
     </button>
-    <button type="button" data-banner="retail-ai" id="banner-retail-ai" style="--tint:#fdd6ad" aria-label="Explore AI Sales Assistant" aria-haspopup="dialog" hidden>
+    <button type="button" data-banner="retail-ai" id="banner-retail-ai" style="--tint:#ffc18c" aria-label="Explore AI Sales Assistant" aria-haspopup="dialog" hidden>
      <span class="category"><span>04 / 07</span>Fashion retail</span>
      <strong>AI Sales Assistant</strong>
      <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-     <img src="assets/retail-ai.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+     <img src="assets/icons/retail-ai.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low">
     </button>
-    <button type="button" data-banner="outfit" id="banner-outfit" style="--tint:#baddfd" aria-label="Explore Outfit Builder" aria-haspopup="dialog" hidden>
+    <button type="button" data-banner="outfit" id="banner-outfit" style="--tint:#acd5be" aria-label="Explore Outfit Builder" aria-haspopup="dialog" hidden>
      <span class="category"><span>05 / 07</span>Personal styling</span>
      <strong>Outfit Builder</strong>
      <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-     <img src="assets/outfit.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+     <img src="assets/icons/outfit.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low">
     </button>
-    <button type="button" data-banner="tikabell" id="banner-tikabell" style="--tint:#fdecb0" aria-label="Explore Tikabell" aria-haspopup="dialog" hidden>
-     <span class="category"><span>06 / 07</span>Child development</span>
-     <strong>Tikabell</strong>
+    <button type="button" data-banner="tikabell" id="banner-tikabell" style="--tint:#b7dfcf" aria-label="Explore TikaBell" aria-haspopup="dialog" hidden>
+     <span class="category"><span>06 / 07</span>Family planner</span>
+     <strong>TikaBell</strong>
      <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-     <img src="assets/tikabell.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+     <img src="assets/icons/tikabell.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low">
     </button>
-    <button type="button" data-banner="uthon" id="banner-uthon" style="--tint:#ace8f4" aria-label="Explore Uthon" aria-haspopup="dialog" hidden>
+    <button type="button" data-banner="uthon" id="banner-uthon" style="--tint:#bdd4fb" aria-label="Explore Uthon" aria-haspopup="dialog" hidden>
      <span class="category"><span>07 / 07</span>Building management</span>
      <strong>Uthon</strong>
      <span class="explore">Explore app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-     <img src="assets/uthon.webp" width="512" height="512" alt="" decoding="async" fetchpriority="low">
+     <img src="assets/icons/uthon.svg" width="100" height="100" alt="" decoding="async" fetchpriority="low">
     </button>
     <button type="button" class="turn previous" aria-label="Previous app"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
     <button type="button" class="turn next" aria-label="Next app"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
@@ -821,24 +804,9 @@ html.paused{scroll-behavior:auto}
  <h2 id="apps-title">Apps <em>&amp;</em> agentic systems<span>.</span></h2>
  <div class="collection">
  <article id="techpack" class="product wide">
-   <div class="product-art" aria-hidden="true"><svg viewBox="0 0 380 218" class="blueprint" aria-hidden="true" focusable="false"><g transform="rotate(-5 146 113)">
- <rect x="51" y="25" width="212" height="176" rx="7" fill="#579084" opacity=".3" stroke="none"/>
- <rect x="46" y="18" width="212" height="176" rx="7" fill="#fffef6"/>
- <path d="M46 42h212M203 18v24" opacity=".5"/>
- <text x="60" y="34" font-size="9">HOODIE / 02</text><text x="213" y="34" font-size="8">REV B</text>
- <g fill="#b2ccbc"><path d="M122 75l-19 7-22 57 14 6 15-34v53h84v-53l14 34 14-6-22-57-19-7z"/>
- <path d="M123 76q-2-27 29-27t29 27l-29 14z" fill="#a0beaa"/>
- <path d="M135 78q4-19 17-19t17 19l-17 11z" fill="#fffef6"/>
- <path d="M110 156h84v9h-84zM81 139l14 6-3 8-14-6zM208 145l14-6 3 8-14 6zM123 151l9-21h40l9 21z" fill="#89ae9a"/></g>
- <path d="M152 89v76M143 88v21m18-21v21m-22 21-9 18m35-18 9 18M110 111l-7-29m91 29 6-29" stroke-width="1.3"/>
- <g stroke="#4e887b" stroke-width="1.3"><path d="M110 170v11m84-11v11m0-5h-84M72 60v94m-5-94h10m-10 94h10"/><path d="M77 60h49M76 154h24" stroke-dasharray="2 4"/></g>
- <rect x="131" y="170" width="42" height="12" rx="3" fill="#fffef6" stroke="none"/><text x="137" y="179" font-size="9">56 cm</text>
-</g>
-<g class="float-art" transform="rotate(6 276 91)">
-<rect x="239" y="44" width="104" height="123" rx="10" class="ink"/>
-<text x="252" y="64" font-size="10" class="white">Materials</text>
-<rect x="252" y="76" width="22" height="21" rx="4" fill="#b2ccbc"/><rect x="279" y="76" width="22" height="21" rx="4" fill="#f5ece0"/><rect x="306" y="76" width="22" height="21" rx="4" fill="#7d959e"/>
-<path d="M253 111h75M253 120h47" stroke="#97b5ae"/><circle cx="260" cy="144" r="9" fill="#d4f985"/><path d="M256 144l3 3 5-6"/><text x="275" y="148" font-size="10" class="white">Checked</text></g></svg></div>
+   <div class="product-art">
+     <img src="assets/views/techpack.svg" alt="A zip hoodie specification with a 56 cm chest width, cotton fleece and rib trim." width="640" height="320" loading="lazy" decoding="async">
+   </div>
    <div class="product-copy"><small>Garment development</small>
    <h3>Teckpack Tool</h3>
    <p>Turn a garment sketch, fabric choices and measurements into one tech pack the factory can follow.</p>
@@ -846,17 +814,9 @@ html.paused{scroll-behavior:auto}
    </div>
   </article>
  <article id="sentinel" class="product wide">
-   <div class="product-art" aria-hidden="true"><svg viewBox="0 0 380 218" class="blueprint" aria-hidden="true" focusable="false"><ellipse cx="184" cy="185" rx="114" ry="13" class="shadow-art"/>
-<g><path d="M79 66l92-38 92 38-92 39z" fill="#f9e8bf"/>
-<path fill="#dfac74" d="M79 66l92 39v88l-92-42z"/><path fill="#c08a5d" d="M171 105l92-39v85l-92 42z"/>
-<path fill="#ffefcd" d="M114 51l22-9 92 39v35l-22 10V91z"/>
-<path d="M125 47l92 39" stroke-dasharray="3 4"/>
-<g transform="matrix(1 .43 0 1 94 89)"><rect width="57" height="42" fill="#fffdf2" rx="3"/><path d="M7 7h21M7 13h40M7 20v15m4-15v15m4-15v15m7-15v15m9-15v15m3-15v15m6-15v15m5-15v15" stroke-width="2.3"/></g>
-<path d="M234 141v-13l-4 6m4-6 4 2m7 6v-13l-4 6m4-6 4 2" stroke-width="2.2"/></g>
-<g stroke="#fafee5" stroke-width="4"><path d="M58 86V65h18M58 140v20h19M285 137v22h-18"/><path class="scan-art" d="M58 106h219" stroke="#e6ff96" stroke-width="3"/></g>
-<g class="float-art"><rect x="210" y="26" width="127" height="57" rx="12" class="ink"/>
-<path d="M228 46q12 9 0 18m7-22q17 13 0 26" fill="none" stroke="#cffa98" stroke-width="2.8"/><circle cx="225" cy="55" r="3" fill="#cffa98"/>
-<text x="254" y="52" class="white" font-size="18">23 / 25</text><text x="255" y="68" fill="#fce5ac" font-size="9">RFID · HOLD</text></g></svg></div>
+   <div class="product-art">
+     <img src="assets/views/sentinel.svg" alt="The scanner counted 23 of 25 garments. The carton is on hold for two missing items." width="640" height="320" loading="lazy" decoding="async">
+   </div>
    <div class="product-copy"><small>Order &amp; Packaging Screening System</small>
    <h3>Sentinel Operations OS</h3>
    <p>Match each carton to the packing list, flag shortages and check corrections before dispatch.</p>
@@ -864,16 +824,9 @@ html.paused{scroll-behavior:auto}
    </div>
   </article>
  <article id="trial-room" class="product">
-   <div class="product-art" aria-hidden="true"><svg viewBox="0 0 380 218" class="blueprint" aria-hidden="true" focusable="false"><ellipse class="shadow-art" cx="198" cy="195" rx="112" ry="9"/>
-<path d="M109 194V89a80 76 0 0 1 160 0v105z" fill="#f5edf8"/>
-<path d="M117 193V89a72 68 0 0 1 144 0v104z" fill="#d9cde7" stroke="#9c8bb7" stroke-width="1.2"/>
-<path d="M129 154l111-99M136 167L251 65" opacity=".48" stroke="#fff" stroke-width="9"/>
-<g class="float-art"><path d="M177 46l-15 4-27 28 17 13 14-16 6 24-30 64q47 23 94 0l-30-64 6-24 14 16 17-13-27-28-15-4q-12 17-24 0z" fill="#85466a"/>
-<path d="M177 46l29 53h-34l29-53M168 99h41M180 107l-17 55m38-56 16 56" stroke="#f4bba8" stroke-width="1.6"/>
-<path d="M175 47q14 22 28 0l-14 28z" fill="#ffe9c9"/>
-<path d="M206 100q30-10 17 4t-17-4q5 12 18 18" stroke="#ffdfca"/></g>
-<g><rect x="82" y="86" width="36" height="95" rx="18" fill="#fffcf7"/><circle cx="100" cy="105" r="10" fill="#85466a"/><path d="M95 105l4 4 6-8" stroke="#fff"/><circle cx="100" cy="133" r="9" fill="#6e988b"/><circle cx="100" cy="160" r="9" fill="#f7b38e"/></g>
-<path class="shine-art" d="M264 31q0 22 20 22-20 0-20 22 0-22-20-22 20 0 20-22zM288 78l4 8 8 4-8 3-4 9-3-9-8-3 8-4z" fill="#fffed1"/></svg></div>
+   <div class="product-art">
+     <img src="assets/views/trial-room.svg" alt="The same wrap dress in plum and sage, shown side by side." width="520" height="316" loading="lazy" decoding="async">
+   </div>
    <div class="product-copy"><small>Virtual try-on</small>
    <h3>Virtual Trial Room</h3>
    <p>Give shoppers a visual preview of how a garment might look before they choose a style.</p>
@@ -881,14 +834,9 @@ html.paused{scroll-behavior:auto}
    </div>
   </article>
  <article id="retail-ai" class="product">
-   <div class="product-art" aria-hidden="true"><svg viewBox="0 0 380 218" class="blueprint" aria-hidden="true" focusable="false"><path d="M87 47h197v123H87z" fill="#f5d7b9" stroke="none" opacity=".53"/>
-<g transform="rotate(-6 129 104)"><rect x="56" y="30" width="134" height="159" rx="13" fill="#fffdf6"/>
-<rect x="65" y="39" width="116" height="112" rx="9" fill="#f3dbc9" stroke="none"/>
-<path d="M112 50L88 60l-12 64 14 3 10-38v49h47V89l10 38 14-3-12-64-24-10z" fill="#c98e64"/>
-<path d="M106 53l5 18 13-10 11 10 6-18M124 61v76M106 77h11v12h-11zM132 77h10v12h-10zM100 89l-5-24m52 24 4-24" stroke-width="1.6"/>
-<text x="71" y="171" font-size="11">Cotton twill</text><circle cx="166" cy="168" r="8" fill="#c98e64"/></g>
-<g class="float-art"><rect x="166" y="48" width="171" height="43" rx="16" class="ink"/><text x="187" y="74" class="white" font-size="14">Is it lightweight?</text></g>
-<g class="answer-art"><path d="M181 101h138q15 0 15 16v30q0 14-15 14H187l-17 11v-55q0-16 11-16z" fill="#fffefa"/><path d="M194 114v30m-15-15h30m-25-10 20 20m-20 0 20-20" stroke-width="3" stroke="#38836d"/><text x="218" y="127" font-size="13">Yes, it’s a light</text><text x="218" y="143" font-size="13">cotton layer.</text></g></svg></div>
+   <div class="product-art">
+     <img src="assets/views/retail-ai.svg" alt="A shopper asks about tumble drying. The assistant recommends line drying the cotton twill overshirt." width="520" height="316" loading="lazy" decoding="async">
+   </div>
    <div class="product-copy"><small>Retail fashion</small>
    <h3>AI Sales Assistant</h3>
    <p>Answer questions about fabrics and care, suggest relevant products and bring in a person when needed.</p>
@@ -896,17 +844,9 @@ html.paused{scroll-behavior:auto}
    </div>
   </article>
  <article id="outfit" class="product">
-   <div class="product-art" aria-hidden="true"><svg viewBox="0 0 380 218" class="blueprint" aria-hidden="true" focusable="false"><g transform="rotate(7 233 112)">
-<path d="M192 38h77l7 139-33 3-14-98-8 98-33-3z" fill="#3e566f"/>
-<path d="M193 49h77M194 68q13-2 16-19m60 19q-12-2-16-19m-23 1v23M191 169h30m23 0h29" stroke="#c4cacf" stroke-width="1.4"/></g>
-<g class="float-art" transform="rotate(-9 129 112)">
-<path d="M117 41l-30 14-22 89 18 5 15-55-5 73h89l-7-73 15 55 18-5-22-89-30-14z" fill="#a4c5a6"/><path fill="#fffaef" d="M116 41l20 39 20-39z"/>
-<path d="M117 41l-9 7 8 22 15-7-14-22zm39 0 9 7-8 22-15-7 14-22z" fill="#7aa38f"/>
-<path d="M136 79v88m-38-73-7-33m84 33 7-33m-77 24h21v15l-10 5-11-5zM146 85h21v15l-10 5-11-5zM97 158h78" stroke-width="1.7"/>
-<path d="M141 94v1m0 14v1m0 14v1m0 14v1m0 14v1" stroke-width="3"/></g>
-<g transform="rotate(-8 251 171)"><path d="M209 178q-4-22 2-29 15 12 24-2l26 17q26-1 26 14z" fill="#fffef3"/>
-<path d="M209 178h78l-2 7h-76z" fill="#f8e4bf"/><path d="M241 154l-5 8m13-5-5 9m13-4-5 8"/></g>
-<g class="shine-art"><circle cx="292" cy="62" r="24" class="ink"/><path d="M282 61l8 9 13-16" stroke="#ddffac" stroke-width="4"/></g></svg></div>
+   <div class="product-art">
+     <img src="assets/views/outfit.svg" alt="A weekend outfit with a sage overshirt, white T-shirt, blue jeans and cream trainers." width="520" height="316" loading="lazy" decoding="async">
+   </div>
    <div class="product-copy"><small>Personal styling</small>
    <h3>Outfit Builder</h3>
    <p>Start with a favourite piece and build a coordinated look around colour, occasion and available items.</p>
@@ -914,32 +854,19 @@ html.paused{scroll-behavior:auto}
    </div>
   </article>
  <article id="tikabell" class="product wide">
-   <div class="product-art" aria-hidden="true"><svg viewBox="0 0 380 218" class="blueprint" aria-hidden="true" focusable="false"><ellipse cx="181" cy="188" rx="118" ry="10" class="shadow-art"/>
-<g transform="rotate(-6 158 115)"><rect x="55" y="31" width="192" height="153" rx="15" fill="#a2c2a9"/><rect x="64" y="26" width="191" height="151" rx="14" fill="#fffdf4"/>
-<path d="M80 27v149" stroke="#a1b3b5"/><path d="M54 51h17m-17 31h17m-17 31h17m-17 31h17" stroke-width="5"/>
-<text x="97" y="57" font-size="14">Little wins</text>
-<path d="M98 74h112m-112 13h82m-82 13h105" stroke="#9cb4ae"/>
-<g fill="#f49c74"><path d="M100 121h37v37h-37z"/><path d="M100 121l18-21 19 21z" fill="#fdd879"/><rect x="143" y="134" width="24" height="24" rx="3" fill="#92c5a9"/><circle cx="192" cy="141" r="17" fill="#a69acb"/></g></g>
-<g class="float-art"><path d="M278 31v-14m32 25 9-12m1 43h17m-99-35-11-13m-8 42h-15" stroke-width="3.6"/>
-<circle cx="273" cy="78" r="39" fill="#ffbf53"/><path d="M262 78q10 16 22 0" stroke-width="3.5"/><path d="M259 64v5m26-5v5" stroke-width="4"/></g>
-<g class="shine-art"><path d="M224 140q-12-19 6-25 10-3 15 9 12-13 22-5 13 15-27 40z" fill="#ed8f83"/></g></svg></div>
-   <div class="product-copy"><small>Child development</small>
-   <h3>Tikabell</h3>
-   <p>Track a child’s development through everyday moments of play and celebrate small wins together.</p>
-   <div class="product-links"><button type="button" data-case="tikabell" aria-haspopup="dialog" aria-label="Follow a family story for Tikabell">Follow a family story <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button></div>
+   <div class="product-art">
+     <img src="assets/views/tikabell.svg" alt="A sample 30-day family plan with two visits, one shared trip and a shortcut to the Little wins journal." width="640" height="320" loading="lazy" decoding="async">
+   </div>
+   <div class="product-copy"><small>Family planner</small>
+   <h3>TikaBell</h3>
+   <p>Plan family visits, keep vaccination records together and save the small moments you want to remember in the Little wins journal.</p>
+   <div class="product-links"><button type="button" data-case="tikabell" aria-haspopup="dialog" aria-label="Explore the family planner for TikaBell">Explore the family planner <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button></div>
    </div>
   </article>
  <article id="uthon" class="product wide">
-   <div class="product-art" aria-hidden="true"><svg viewBox="0 0 380 218" class="blueprint" aria-hidden="true" focusable="false"><circle cx="261" cy="78" r="53" fill="#f9d893" stroke="none"/>
-<path d="M68 188h246" stroke-width="3"/>
-<path d="M96 188V45h95v143" fill="#f7f5dd"/><path d="M190 45l29 19v124h-29z" fill="#88adae"/><path d="M90 36h106v12H90z" fill="#f4ca89"/>
-<path d="M182 188v-84h79v84" fill="#e4a583"/><path d="M175 96h93v11h-93zM128 188v-32h27v32" fill="#608d89"/>
-<rect x="108" y="59" width="16" height="20" rx="1" fill="#6c9b9f"/><rect x="134" y="59" width="16" height="20" rx="1" fill="#6c9b9f"/><rect x="160" y="59" width="16" height="20" rx="1" fill="#f6ce7a"/><rect x="108" y="90" width="16" height="20" rx="1" fill="#6c9b9f"/><rect x="134" y="90" width="16" height="20" rx="1" fill="#f6ce7a"/><rect x="160" y="90" width="16" height="20" rx="1" fill="#6c9b9f"/><rect x="108" y="121" width="16" height="20" rx="1" fill="#f6ce7a"/><rect x="134" y="121" width="16" height="20" rx="1" fill="#6c9b9f"/><rect x="160" y="121" width="16" height="20" rx="1" fill="#6c9b9f"/>
-<rect x="191" y="117" width="15" height="20" rx="1" fill="#ffedc6"/><rect x="214" y="117" width="15" height="20" rx="1" fill="#ffedc6"/><rect x="237" y="117" width="15" height="20" rx="1" fill="#ffedc6"/><rect x="191" y="149" width="15" height="20" rx="1" fill="#ffedc6"/><rect x="214" y="149" width="15" height="20" rx="1" fill="#ffedc6"/><rect x="237" y="149" width="15" height="20" rx="1" fill="#ffedc6"/>
-<g fill="#7fa787"><path d="M74 170c-24 0-12-55 1-55s27 55-1 55zm211 4c-24 0-12-66 1-66s28 66-1 66z"/><path d="M74 145v43m211-53v53"/></g>
-<g class="float-art"><path d="M225 28h82q14 0 14 14v27q0 13-14 13h-55l-19 14V82h-8q-12 0-12-13V42q0-14 12-14z" class="ink"/>
-<circle cx="239" cy="55" r="13" fill="#d2f889"/><path d="M233 54l5 5 8-9" stroke-width="3"/>
-<path d="M265 50h40m-40 10h24" stroke="#e8f7e9" stroke-width="3"/></g></svg></div>
+   <div class="product-art">
+     <img src="assets/views/uthon.svg" alt="A sample building schedule with monthly lift servicing and quarterly water tank cleaning." width="640" height="320" loading="lazy" decoding="async">
+   </div>
    <div class="product-copy"><small>Building &amp; Society Management</small>
    <h3>Uthon</h3>
    <p>Bring bills, repair requests and community notices together for residents and committees in Bangladesh.</p>
@@ -1016,7 +943,7 @@ html.paused{scroll-behavior:auto}
  </div>
  <div id="brief"><h3>Draft an Upwork message</h3>
   <label for="service">What do you need?</label>
-  <select id="service"><option>B2B lead generation</option><option>AI website sales assistant</option><option>CRM automation</option><option>30-minute follow-up review</option><option>Other project</option><optgroup label="Apps and agentic systems"><option value="Teckpack Tool">Teckpack Tool</option><option value="Sentinel Operations OS">Sentinel Operations OS</option><option value="Virtual Trial Room">Virtual Trial Room</option><option value="AI Sales Assistant">AI Sales Assistant</option><option value="Outfit Builder">Outfit Builder</option><option value="Tikabell">Tikabell</option><option value="Uthon">Uthon</option></optgroup></select>
+  <select id="service"><option>B2B lead generation</option><option>AI website sales assistant</option><option>CRM automation</option><option>30-minute follow-up review</option><option>Other project</option><optgroup label="Apps and agentic systems"><option value="Teckpack Tool">Teckpack Tool</option><option value="Sentinel Operations OS">Sentinel Operations OS</option><option value="Virtual Trial Room">Virtual Trial Room</option><option value="AI Sales Assistant">AI Sales Assistant</option><option value="Outfit Builder">Outfit Builder</option><option value="TikaBell">TikaBell</option><option value="Uthon">Uthon</option></optgroup></select>
   <label for="objective">Your goal</label>
   <textarea id="objective" maxlength="3000" rows="3" required placeholder="Describe what you’d like to build or improve…"></textarea>
   <button class="btn outline" type="button" id="copy-brief">Copy brief <svg aria-hidden="true" class="icon"><use href="#copy"/></svg></button>
@@ -1039,7 +966,7 @@ html.paused{scroll-behavior:auto}
 <script>
 'use strict';
 const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-const projects=[["assistant","AI website sales assistant","5-star Upwork project","I set up and trained a sales assistant for a client’s website. The aim was to help visitors get answers and recognize when a sales conversation needed a person.","Illustrative conversation","A visitor asks for a custom price. The assistant asks which plan they are considering, then passes the request and context to sales for a quote. This example uses fictional dialogue to show how I would test the handoff."],["staffing","Research for remote staffing","5-star Upwork project","A staffing team needed a list of growing companies. I researched prospects and organized the results so the team could decide which employers to contact.","Illustrative screening decision","Northline has four new remote openings, so I would shortlist it. Bayfield lists a single on-site vacancy, so I would hold it back. Both examples are fictional. For an actual list I’d check the hiring source, date and agreed criteria."],["crm","CRM and outreach operations","sales","I organize prospects by segment and plan the handoff from research to outreach. Each record should make the next action clear to the person following up.","Example workflow","A new inquiry enters the CRM. The assigned rep receives a task with a due date. If no reply is recorded by that date, the rep gets a reminder. A manager reviews any inquiry that still has no owner."],["intelligence","B2B sales intelligence","sales","I research target accounts and decision-makers using company sources and LinkedIn Sales Navigator. I group the results by customer profile and buying role.","What a sales rep receives","A CRM-ready list with each company, its source, the reason it fits and the relevant decision-maker. I flag ambiguous matches for review."],["campaign","WhatsApp campaign management","ai","I defined requirements for a campaign management product, covering business onboarding, template management and campaign reporting.","Product planning","I mapped how a team could review campaign activity, record opt-outs and restrict administrative actions. This was planning for an MVP."],["workflow","AI business workflow design","ai","I define the steps an AI assistant may handle and the exceptions that need a person. I document which tools supply the data and what should happen if information is missing.","Design example","For a new inquiry, draft a response from approved material, flag missing details and route exceptions for human review before any reply is sent."],["fashion","Fashion catalogue planning","commerce","I coordinated the classification of about 6,200 fashion items. I worked with the team to define consistent attributes for browsing, product matching and styling.","Product evaluation","A useful catalogue distinguishes garment type, cut, material and colour. I reviewed how those details carried through to product recommendations."],["shopify","Shopify catalogue operations","commerce","I managed product records and prepared catalogue data for Shopify. I worked with product names, variants and attributes to help the team keep records consistent.","Catalogue checks","Review missing fields, inconsistent variants and duplicate records. Check a sample with the store team before applying a change across the catalogue."],["seo","Website performance and technical SEO","commerce","I coordinated technical audits and resource loading checks. I worked with the implementation team to prioritize fixes and identify the pages most affected.","Release checks","Revisit the same page types after a change, compare loading behavior and check that navigation and essential actions still work."],["techpack","Teckpack Tool","Garment development","I worked on the rules that turn design notes into consistent garment specifications. The team can check materials, measurements and construction details together before sharing a revision with the factory.","",""],["sentinel","Sentinel Operations OS","Order & Packaging Screening System","Sentinel checks an order against the garments scanned into each carton. This walkthrough uses simulated RFID reads to show how the packing team and quality control handle a mismatch.","",""],["trial-room","Virtual Trial Room","Virtual try-on","I worked on how shoppers can compare garment variations while they browse. The preview helps them see a look in context. The product’s measurements are still the reference for choosing a size.","",""],["retail-ai","AI Sales Assistant","Retail fashion","For a fashion website, I map shopper questions to approved product information. The assistant can explain an item, suggest where to browse or pass a question to the retail team.","",""],["outfit","Outfit Builder","Personal styling","I worked on the catalogue and matching rules behind outfit suggestions. A shopper can keep one item they like and explore pieces that suit the occasion.","",""],["tikabell","Tikabell","Child development","My interest in ADHD awareness inspired Tikabell. I wanted to help parents notice patterns in attention and play while keeping a record of the moments that make parenting joyful.","",""],["uthon","Uthon","Building & Society Management","Uthon is a building and housing society management app with Bangla and English interfaces. Residents can follow service charges and repairs. Committees can review shared expenses, record payments and keep neighbours informed.","",""]];
+const projects=[["assistant","AI website sales assistant","5-star Upwork project","I set up and trained a sales assistant for a client’s website. The aim was to help visitors get answers and recognize when a sales conversation needed a person.","Illustrative conversation","A visitor asks for a custom price. The assistant asks which plan they are considering, then passes the request and context to sales for a quote. This example uses fictional dialogue to show how I would test the handoff."],["staffing","Research for remote staffing","5-star Upwork project","A staffing team needed a list of growing companies. I researched prospects and organized the results so the team could decide which employers to contact.","Illustrative screening decision","Northline has four new remote openings, so I would shortlist it. Bayfield lists a single on-site vacancy, so I would hold it back. Both examples are fictional. For an actual list I’d check the hiring source, date and agreed criteria."],["crm","CRM and outreach operations","sales","I organize prospects by segment and plan the handoff from research to outreach. Each record should make the next action clear to the person following up.","Example workflow","A new inquiry enters the CRM. The assigned rep receives a task with a due date. If no reply is recorded by that date, the rep gets a reminder. A manager reviews any inquiry that still has no owner."],["intelligence","B2B sales intelligence","sales","I research target accounts and decision-makers using company sources and LinkedIn Sales Navigator. I group the results by customer profile and buying role.","What a sales rep receives","A CRM-ready list with each company, its source, the reason it fits and the relevant decision-maker. I flag ambiguous matches for review."],["campaign","WhatsApp campaign management","ai","I defined requirements for a campaign management product, covering business onboarding, template management and campaign reporting.","Product planning","I mapped how a team could review campaign activity, record opt-outs and restrict administrative actions. This was planning for an MVP."],["workflow","AI business workflow design","ai","I define the steps an AI assistant may handle and the exceptions that need a person. I document which tools supply the data and what should happen if information is missing.","Design example","For a new inquiry, draft a response from approved material, flag missing details and route exceptions for human review before any reply is sent."],["fashion","Fashion catalogue planning","commerce","I coordinated the classification of about 6,200 fashion items. I worked with the team to define consistent attributes for browsing, product matching and styling.","Product evaluation","A useful catalogue distinguishes garment type, cut, material and colour. I reviewed how those details carried through to product recommendations."],["shopify","Shopify catalogue operations","commerce","I managed product records and prepared catalogue data for Shopify. I worked with product names, variants and attributes to help the team keep records consistent.","Catalogue checks","Review missing fields, inconsistent variants and duplicate records. Check a sample with the store team before applying a change across the catalogue."],["seo","Website performance and technical SEO","commerce","I coordinated technical audits and resource loading checks. I worked with the implementation team to prioritize fixes and identify the pages most affected.","Release checks","Revisit the same page types after a change, compare loading behavior and check that navigation and essential actions still work."],["techpack","Teckpack Tool","Garment development","I worked on the rules that turn design notes into consistent garment specifications. The team can check materials, measurements and construction details together before sharing a revision with the factory.","",""],["sentinel","Sentinel Operations OS","Order & Packaging Screening System","Sentinel checks an order against the garments scanned into each carton. This walkthrough uses simulated RFID reads to show how the packing team and quality control handle a mismatch.","",""],["trial-room","Virtual Trial Room","Virtual try-on","I worked on how shoppers can compare garment variations while they browse. The preview helps them see a look in context. The product’s measurements are still the reference for choosing a size.","",""],["retail-ai","AI Sales Assistant","Retail fashion","For a fashion website, I map shopper questions to approved product information. The assistant can explain an item, suggest where to browse or pass a question to the retail team.","",""],["outfit","Outfit Builder","Personal styling","I worked on the catalogue and matching rules behind outfit suggestions. A shopper can keep one item they like and explore pieces that suit the occasion.","",""],["tikabell","TikaBell","Family planner","I built TikaBell so a parent can see upcoming visits for the whole family, keep vaccination records in one place and save a child’s milestones. The app works in Bangla and English.","",""],["uthon","Uthon","Building & Society Management","Uthon is a building and housing society management app with Bangla and English interfaces. Residents can follow service charges and repairs. Committees can review shared expenses, record payments and keep neighbours informed.","",""]];
 const menu=one('#menu'),toggle=one('.menubtn');
 function nav(open){menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))}
 toggle.addEventListener('click',()=>nav(!menu.classList.contains('open')));
@@ -1064,7 +991,12 @@ function showProject(key,b){
  const isApp=b.hasAttribute('data-banner')||!!b.closest('#apps');
  modal.dataset.service=isApp?p[1]:({assistant:'AI website sales assistant',staffing:'B2B lead generation',intelligence:'B2B lead generation',crm:'CRM automation'})[key]||'Other project';
  one('#caseCta').firstChild.nodeValue=isApp?'Discuss this app ':'Discuss a project ';
- one('#kind').textContent=({sales:'Sales',ai:'AI & SaaS',commerce:'Commerce'})[p[2]]||p[2];
+ const kind=one('#kind');
+ kind.textContent=({sales:'Sales',ai:'AI & SaaS',commerce:'Commerce'})[p[2]]||p[2];
+ if(isApp){
+  const icon=one('[data-pick="'+key+'"] img');
+  if(icon)kind.prepend(icon.cloneNode());
+ }
  one('#caseTitle').textContent=p[1];one('#caseIntro').textContent=p[3];one('#caseLabel').textContent=p[4];one('#caseExample').textContent=p[5];
  prepareDemo(p[0]);modal.showModal();modal.scrollTop=0;
 }
@@ -1207,7 +1139,7 @@ hero.addEventListener('pointermove',e=>{
 });
 hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx','0px');hero.style.setProperty('--my','0px')});
 const examples={
-"techpack":{"title":"Follow a hoodie revision","states":[["Materials","Zip hoodie · sample 02","The designer picks a sage cotton fleece for the body and matching rib for the cuffs.","Material check","Keep the fabric, trim and colour references together so the sample maker can match them."],["Measurements","A missing unit","The chest width is recorded as 56. The unit is missing.","Hold for review","Confirm the unit and measuring points with the designer before adding a tolerance."],["Revision","Cuff updated","The designer confirms a 7 cm cuff in the second sample.","Factory handoff","Update the measurement table and cuff callout together. Include the change in the revision notes."]]},"sentinel":{"title":"Check a carton before shipment","states":[["First scan","23 of 25 garments","A carton has 23 unique tags against 25 garments on the packing list.","Hold the carton","Flag the two missing items and keep the original scan for the quality team."],["QC rescan","25 of 25 garments","The packing team corrects the shortage. A second scan matches the expected list.","Record the correction","Quality control reviews the two scans and signs off on the carton."],["Dispatch","75 of 75 garments","All three cartons now match the order in this simulated shipment.","Prepare the handoff","Link the final quantities and the correction history to the packing list for dispatch."]]},"trial-room":{"title":"Compare two looks","states":[["Preview","Start with a dress","A shopper selects a wrap dress in deep plum.","Visual try-on","A styling preview shows the silhouette in context alongside the selected product."],["Compare","Change the colour","The shopper wants to see the same cut in sage.","Keep the style consistent","Compare both colour options with the same pose and framing so the change is clear."],["Check size","Review the garment measurements","The shopper likes the sage option and wants to pick a size.","Check the size chart","Use the product measurements and fit notes to choose a size. The visual preview is a styling guide."]]},"retail-ai":{"title":"Choose a shopper question","states":[["Fabric","“Is this overshirt heavy?”","The sample listing describes a lightweight cotton twill.","Assistant response","“It’s a lightweight cotton twill. Would you like to compare it with a heavier overshirt?”"],["Care","“Can I tumble dry it?”","The example care label says to wash cold and line dry.","Assistant response","“The label recommends a cold wash and line drying. I can show you the full care instructions.”"],["Delivery","“Can you promise delivery by Friday?”","The product record has no guaranteed delivery date.","Hand off to the store","“I’ll need the store team to confirm that. Shall I pass along the item and the date you need it?”"]]},"outfit":{"title":"One overshirt, three ways","states":[["At work","Sage overshirt","The shopper wants a relaxed look for the office.","Put it together","Layer the overshirt over a white tee with tailored navy trousers and dark loafers."],["Weekend","Keep the same overshirt","The shopper wants something casual for a walk.","Change the pairing","Swap in straight-leg denim and cream trainers. Keep the white tee."],["Evening","A darker palette","The shopper wants to wear the same piece to dinner.","Finish the look","Pair it with a charcoal knit, black trousers and leather boots."]]},"tikabell":{"title":"A small moment worth remembering","states":[["Notice","A puzzle after dinner","A parent notices their child returning to a puzzle they left unfinished yesterday.","Remember the moment","“You came back to find the last blue piece. We laughed when it turned out to be under the box.”"],["Reflect","A week of shared play","Several notes mention puzzles, drawing and reading together.","Look for patterns","The parent notices which activities held their child’s interest and what they enjoyed doing together."],["Celebrate","Let the child choose","The child wants to try another puzzle.","Make room for joy","The family picks one together and remembers how they finished the last one."]]},"uthon":{"title":"A day in one building","states":[["Bills","A new service charge","A resident opens the monthly invoice for their flat.","See the breakdown","Review shared costs, the flat’s share and any payments already recorded by the committee."],["Repairs","The lift needs attention","A resident reports a problem and the committee schedules a repair.","Follow the repair","The resident can check progress from the first report through completion."],["Notices","Maintenance is scheduled","The committee posts the lift maintenance window.","Plan ahead","Residents can read the notice and check when service is expected to resume."]]},
+"techpack":{"title":"Follow a hoodie revision","states":[["Materials","Zip hoodie · sample 02","The designer picks a sage cotton fleece for the body and matching rib for the cuffs.","Material check","Keep the fabric, trim and colour references together so the sample maker can match them."],["Measurements","A missing unit","The chest width is recorded as 56. The unit is missing.","Hold for review","Confirm the unit and measuring points with the designer before adding a tolerance."],["Revision","Cuff updated","The designer confirms the 56 cm chest width and a 7 cm cuff for the second sample.","Factory handoff","Update the measurement table and cuff callout together. Include the change in the revision notes."]]},"sentinel":{"title":"Check a carton before shipment","states":[["First scan","23 of 25 garments","A carton has 23 unique tags against 25 garments on the packing list.","Hold the carton","Flag the two missing items and keep the original scan for the quality team."],["QC rescan","25 of 25 garments","The packing team corrects the shortage. A second scan matches the expected list.","Record the correction","Quality control reviews the two scans and signs off on the carton."],["Dispatch","75 of 75 garments","All three cartons now match the order in this simulated shipment.","Prepare the handoff","Link the final quantities and the correction history to the packing list for dispatch."]]},"trial-room":{"title":"Compare two looks","states":[["Preview","Start with a dress","A shopper selects a wrap dress in deep plum.","Visual try-on","A styling preview shows the silhouette in context alongside the selected product."],["Compare","Change the colour","The shopper wants to see the same cut in sage.","Keep the style consistent","Compare both colour options with the same pose and framing so the change is clear."],["Check size","Review the garment measurements","The shopper likes the sage option and wants to pick a size.","Check the size chart","Use the product measurements and fit notes to choose a size. The visual preview is a styling guide."]]},"retail-ai":{"title":"Choose a shopper question","states":[["Fabric","“Is this overshirt heavy?”","The sample listing describes a lightweight cotton twill.","Assistant response","“It’s a lightweight cotton twill. Would you like to compare it with a heavier overshirt?”"],["Care","“Can I tumble dry it?”","The example care label says to wash cold and line dry.","Assistant response","“The label recommends a cold wash and line drying. I can show you the full care instructions.”"],["Delivery","“Can you promise delivery by Friday?”","The product record has no guaranteed delivery date.","Hand off to the store","“I’ll need the store team to confirm that. Shall I pass along the item and the date you need it?”"]]},"outfit":{"title":"One overshirt, three ways","states":[["At work","Sage overshirt","The shopper wants a relaxed look for the office.","Put it together","Layer the overshirt over a white tee with tailored navy trousers and dark loafers."],["Weekend","Keep the same overshirt","The shopper wants something casual for a walk.","Change the pairing","Swap in straight-leg denim and cream trainers. Keep the white tee."],["Evening","A darker palette","The shopper wants to wear the same piece to dinner.","Finish the look","Pair it with a charcoal knit, black trousers and leather boots."]]},"tikabell":{"title":"A month with a sample family","states":[["7 days","This week’s visits","Two children have appointments at the same centre on the same day.","Plan the trip","Check the times and choose who will go with each child."],["30 days","See the month together","The family planner shows two visits, one shared trip and two appointments that need a helper.","Keep a record","After the visit, record what happened and which doses were given. A rescheduled visit stays separate."],["Little wins","A puzzle after dinner","A child goes back to a puzzle from yesterday and finds the missing piece.","In the journal","“You found the last blue piece under the box. We both laughed.”"]]},"uthon":{"title":"A day in one building","states":[["Bills","A new service charge","A resident opens the monthly invoice for their flat.","See the breakdown","Review shared costs, the flat’s share and any payments already recorded by the committee."],["Repairs","The lift needs attention","A resident reports a problem and the committee schedules a repair.","Follow the repair","The resident can check progress from the first report through completion."],["Notices","Maintenance is scheduled","The committee posts the lift maintenance window.","Plan ahead","Residents can read the notice and check when service is expected to resume."]]},
  assistant:{title:'Try a visitor question',states:[
   ['Pricing','Can I speak to someone about pricing?','Of course. Which plan are you considering?','Sales rep','Send the request to sales with the plan name so a person can confirm pricing.'],
   ['Book a demo','Could I see it in action?','Which workflow would you like to see in the demo?','Demo request','Pass the use case to the demo team before scheduling.'],
@@ -1224,7 +1156,7 @@ const examples={
  ]}
 };
 function prepareDemo(key){
- one('.disclaimer').textContent=key==='sentinel'?'Simulation with sample RFID data.':key==='tikabell'?'Illustrative family story. Tikabell is designed for observation and reflection.':'Illustrative example with fictional data.';
+ one('.disclaimer').textContent=key==='sentinel'?'Simulation with sample RFID data.':key==='tikabell'?'Sample family with fictional records.':'Illustrative example with fictional data.';
  const config=examples[key], lab=one('#lab'), choices=one('#choices'), output=one('#output');
  lab.hidden=!config;one('#caseExample').hidden=!!config;
  if(!config)return;

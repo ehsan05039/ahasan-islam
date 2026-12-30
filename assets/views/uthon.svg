@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Uthon maintenance schedule with the two sample service records</title>
+<rect x="0" y="0" width="640" height="320" rx="0" fill="#d5e2fb"/>
+<rect x="59" y="27" width="522" height="282" rx="19" fill="#101f51" opacity=".04"/>
+<rect x="59" y="22" width="522" height="282" rx="19" fill="#101f51" opacity=".07"/>
+<rect x="59" y="18" width="522" height="282" rx="19" fill="#f5f7fd"/>
+<path d="M59 37q0-19 19-19h484q19 0 19 19v48H59z" fill="#fff"/><path d="M59 85h522" stroke="#d6ddec"/><svg x="82" y="34" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<path d="M3 38V14L24 2v41l-7-4V14l-7 4v24z" fill="#3659ee"/>
+<path d="M28 4l17 10v24l-7 4V18l-3-2v24l-7 4z" fill="#608bff"/>
+<path d="M3 38V24l7-4v22z" fill="#203fc7"/><path d="M28 31l7-4v13l-7 4z" fill="#3757e9"/>
+</svg><text x="125" y="63" fill="#16223e" font-size="30" font-weight="700" text-anchor="start" letter-spacing="-1">Uthon</text>
+<text x="219" y="61" fill="#52617f" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">Sample</text>
+<g transform="translate(441 40) scale(1.0000)" stroke="#52617f" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></g>
+<g transform="translate(488 41) scale(0.9583)" stroke="#52617f" stroke-width="2" fill="none"><path d="M3 17q3-3 3-8a6 6 0 0 1 12 0q0 5 3 8Zm7 3q2 3 4 0"/></g>
+<circle cx="505" cy="42" r="5" fill="#fb6561"/>
+<circle cx="544" cy="52" r="18" fill="#e9eaff"/>
+<text x="544" y="58" fill="#624cc1" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0">NR</text>
+<text x="84" y="124" fill="#16223e" font-size="27" font-weight="700" text-anchor="start" letter-spacing="-0.9">Maintenance</text>
+<rect x="365" y="97" width="119" height="37" rx="9" fill="white" stroke="#dce2f3"/>
+<text x="424" y="121" fill="#284fd3" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">Scheduled</text>
+<text x="524" y="121" fill="#52617f" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0">Past</text>
+<rect x="81" y="144" width="478" height="140" rx="12" fill="#fff" stroke="#dbe2f0"/>
+<path d="M94 214h450" stroke="#dfe5f3"/><rect x="97" y="154" width="51" height="51" rx="9" fill="#ecf1ff"/>
+<text x="122" y="177" fill="#284fd3" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0">30</text>
+<text x="122" y="194" fill="#284fd3" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0.45">DEC</text>
+<text x="165" y="175" fill="#16223e" font-size="19" font-weight="700" text-anchor="start" letter-spacing="-0.3">Lift servicing</text>
+<text x="165" y="196" fill="#52617f" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">Main lift · 10:00 AM</text>
+<rect x="413" y="166" width="95" height="28" rx="14" fill="#eff1f8"/>
+<text x="461" y="185" fill="#465675" font-size="15" font-weight="600" text-anchor="middle" letter-spacing="0">Monthly</text>
+<path d="m528 174 6 6-6 6" stroke="#647293" fill="none" stroke-width="2.6"/><rect x="97" y="223" width="51" height="51" rx="9" fill="#ecf1ff"/>
+<text x="122" y="246" fill="#284fd3" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0">02</text>
+<text x="122" y="263" fill="#284fd3" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0.45">JAN</text>
+<text x="165" y="244" fill="#16223e" font-size="19" font-weight="700" text-anchor="start" letter-spacing="-0.3">Water tank cleaning</text>
+<text x="165" y="265" fill="#52617f" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">Rooftop · 9:00 AM</text>
+<rect x="413" y="235" width="95" height="28" rx="14" fill="#eff1f8"/>
+<text x="461" y="254" fill="#465675" font-size="15" font-weight="600" text-anchor="middle" letter-spacing="0">Quarterly</text>
+<path d="m528 243 6 6-6 6" stroke="#647293" fill="none" stroke-width="2.6"/>
+</svg>

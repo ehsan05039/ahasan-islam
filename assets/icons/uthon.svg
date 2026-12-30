@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Uthon</title>
+  <defs>
+    <linearGradient id="uthon" x1="10%" x2="90%" y1="-7%" y2="107%">
+      <stop offset=".02" stop-color="#537fff"/>
+      <stop offset=".5" stop-color="#3455e7"/>
+      <stop offset="1" stop-color="#152e9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="25" fill="url(#uthon)"/>
+  <svg x="13.5" y="13.5" width="73" height="73" viewBox="0 0 48 48" fill="none">
+<path d="M3 38V14L24 2v41l-7-4V14l-7 4v24z" fill="#ffffff"/>
+<path d="M28 4l17 10v24l-7 4V18l-3-2v24l-7 4z" fill="#c6e3ff"/>
+<path d="M3 38V24l7-4v22z" fill="#c4dfff"/><path d="M28 31l7-4v13l-7 4z" fill="#94bfff"/>
+  </svg>
+</svg>

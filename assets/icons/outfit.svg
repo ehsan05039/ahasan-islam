@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Outfit Builder</title>
+  <rect width="100" height="100" rx="25" fill="#bbe1cf"/>
+  <path d="M40 29a10 10 0 1 1 15 8.7c-3 1.8-5 3-5 7.3L19 62a5.5 5.5 0 0 0 2.6 10.4h56.8A5.5 5.5 0 0 0 81 62L50 45" stroke="#103c35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M53 61h15q6 0 6 6v15H53z" fill="#317866"/>
+  <path d="M36 67a6 6 0 0 1 6-6h26a6 6 0 0 0-6 6v18H36z" fill="#fff9eb"/>
+  <path d="M42 61h10v24H42z" fill="#e37950"/>
+</svg>

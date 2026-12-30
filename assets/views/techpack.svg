@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Garment specification for a zip hoodie with a 56 cm chest width</title>
+<defs>
+<g id="half" stroke="#223e42" stroke-width="1.9">
+ <path fill="#b9ccbf" d="M-24 49-61 62Q-75 66-81 83l-19 55-23 71 24 9 27-58 16-38 3 93H0V52Z"/>
+ <path fill="#93ada1" stroke="none" d="m-56 122 5-20 5 67 6 46h-13zM-67 149l-32 69-7-3z"/>
+ <path fill="#98b4a5" d="M-124 208l-5 15 24 9 6-15zM-54 214v16H0v-16z"/>
+ <path d="M-57 65q-13 24 1 57m-22 28 6-9m-40 60 7-8m56-14 4 14" fill="none" stroke="#486b64" stroke-width="1.25"/>
+ <path d="M-41 196q15-11 17-36h18v45h-35z" fill="#afc6b9"/>
+ <path d="M-43 200q20-13 22-36h12M-120 203l23 8M-48 68-57 64m4 145h50" fill="none" stroke-dasharray="2 3" stroke-width=".92"/>
+ <path d="M-48 217v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10" stroke="#526e65" stroke-width=".8"/>
+</g>
+<pattern id="metric" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0h18" fill="none" stroke="#c4d1de" stroke-width=".9"/></pattern>
+<marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#254dad"/></marker>
+<pattern id="knit" width="6" height="6" patternUnits="userSpaceOnUse"><path d="m0 0 3 3 3-3M0 3l3 3 3-3" stroke="#394f44" stroke-width=".7" opacity=".5" fill="none"/></pattern></defs>
+<rect x="0" y="0" width="640" height="320" rx="0" fill="#e4ebf5"/>
+<rect x="28" y="29" width="584" height="277" rx="9" fill="#101f51" opacity=".04"/>
+<rect x="28" y="24" width="584" height="277" rx="9" fill="#101f51" opacity=".07"/>
+<rect x="28" y="20" width="584" height="277" rx="9" fill="#fafcfe"/>
+
+<path d="M37 20h300v277H37a9 9 0 0 1-9-9V29a9 9 0 0 1 9-9Z" fill="url(#metric)"/>
+<path d="M337 21v275" stroke="#cfdae4"/>
+<g transform="translate(183 39)">
+ <use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+ <g stroke="#223e42" stroke-width="2">
+  <path d="M-30 51Q-40 7 0 5q40 2 30 46L0 68Z" fill="#b8cec1"/>
+  <path d="M-25 47Q-30 13 0 14q30-1 25 33L0 68Z" fill="#56756d"/>
+  <path d="M-25 47Q0 36 25 47L0 68Z" fill="#91af9f"/>
+  <path d="M-2 67h4v163h-4Z" stroke-width="1" fill="#f0eee9"/>
+  <path d="M0 70v157" stroke-dasharray="1 2.5" stroke-width="1"/>
+  <path d="M-14 67v30m28-30v26" fill="none"/>
+  <path d="M-2 69h4v10h-4Z" fill="#31514a"/>
+ </g>
+ <path d="M-56 132H56" fill="none" stroke="#254dad" stroke-width="1.65" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <rect x="-29" y="121" width="58" height="22" fill="#254dad" rx="4"/>
+</g>
+<text x="183" y="176" fill="white" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0">56 cm</text>
+<text x="364" y="55" fill="#516680" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.9">GARMENT SPEC</text>
+<rect x="522" y="36" width="67" height="25" rx="5" fill="#dfe8f7"/>
+<text x="555" y="54" fill="#284a85" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="0.6">REV B</text>
+<text x="363" y="98" fill="#162f4d" font-size="32" font-weight="700" text-anchor="start" letter-spacing="-1">Zip hoodie</text>
+<path d="M364 115h221M364 218h221" stroke="#cbd7e3"/><rect x="364" y="132" width="32" height="29" rx="4" fill="#a8beae"/>
+<rect x="364" y="132" width="32" height="29" rx="4" fill="url(#knit)"/>
+<text x="409" y="153" fill="#2f475a" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Cotton fleece</text>
+<rect x="364" y="175" width="32" height="29" rx="4" fill="#839e90"/>
+<rect x="364" y="175" width="32" height="29" rx="4" fill="url(#knit)"/>
+<text x="409" y="196" fill="#2f475a" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Rib trim</text>
+<text x="364" y="259" fill="#486073" font-size="17" font-weight="500" text-anchor="start" letter-spacing="0">Chest width</text>
+<text x="585" y="259" fill="#132a42" font-size="22" font-weight="700" text-anchor="end" letter-spacing="0">56 cm</text>
+
+</svg>
